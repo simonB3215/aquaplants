@@ -28,13 +28,13 @@ await db.connect();
 const N = Math.max(...ETAPAS);
 await db.query('BEGIN');
 const inst = (await db.query(`INSERT INTO instalacion (nombre, tipo, ubicacion) VALUES ($1,'aeroponica','Prueba de carga') RETURNING id_instalacion`, [TORRE])).rows[0].id_instalacion;
-const tipos = (await db.query(`SELECT id_tipo_variable FROM tipo_variable WHERE clave IN ('ph','ce','temperatura','nivel','caudal') ORDER BY id_tipo_variable`)).rows;
+const tipos = (await db.query(`SELECT id_tipo_variable, clave FROM tipo_variable WHERE clave IN ('ph','ce','temperatura','nivel','caudal') ORDER BY id_tipo_variable`)).rows;
 const equipos = [];
 for (let i = 1; i <= N; i++) {
   const token = randomBytes(32).toString('base64url');
   const d = (await db.query(`INSERT INTO dispositivo (id_instalacion, nombre, credencial_hash, intervalo_muestreo_s) VALUES ($1,$2,$3,10) RETURNING id_dispositivo`, [inst, `Carga-${i}`, createHash('sha256').update(token, 'utf8').digest('hex')])).rows[0].id_dispositivo;
   const sensores = [];
-  for (const t of tipos) sensores.push((await db.query(`INSERT INTO sensor (id_dispositivo, id_tipo_variable) VALUES ($1,$2) RETURNING id_sensor`, [d, t.id_tipo_variable])).rows[0].id_sensor);
+  for (const t of tipos) sensores.push({ clave: t.clave, id: (await db.query(`INSERT INTO sensor (id_dispositivo, id_tipo_variable) VALUES ($1,$2) RETURNING id_sensor`, [d, t.id_tipo_variable])).rows[0].id_sensor });
   equipos.push({ id: d, token, sensores });
 }
 await db.query('COMMIT');
@@ -64,7 +64,11 @@ async function base() {
 }
 
 // --- una etapa
+/** Valores típicos por variable, dentro de los rangos físicos. */
+const VALOR = { ph: 6, ce: 1.2, temperatura: 21, nivel: 80, caudal: 4 };
 let seq = 0;
+/** Primer cuerpo de respuesta por cada código distinto de 201 (diagnóstico). */
+const ejemplosError = {};
 async function etapa(n) {
   const lat = [];
   const estados = {};
@@ -82,15 +86,17 @@ async function etapa(n) {
       const t0 = Date.now();
       const ts = new Date();
       ts.setUTCMilliseconds(seq++ % 1000);
-      const lote = { id_lote: randomUUID(), id_dispositivo: d.id, lecturas: d.sensores.map((id, k) => ({ id_sensor: id, ts: ts.toISOString(), valor: [6, 1.2, 21, 80, 4][k] + Math.random() * 0.1 })), meta: { firmware: 'carga-progresiva', rssi_dbm: -60 } };
+      const lote = { id_lote: randomUUID(), id_dispositivo: d.id, lecturas: d.sensores.map((x) => ({ id_sensor: x.id, ts: ts.toISOString(), valor: VALOR[x.clave] + Math.random() * 0.1 })), meta: { firmware: 'carga-progresiva', rssi_dbm: -60 } };
       const p0 = performance.now();
       try {
         const r = await fetch(`${API}/telemetria`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${d.token}` }, body: JSON.stringify(lote), signal: AbortSignal.timeout(30000) });
-        await r.arrayBuffer();
+        const cuerpo = await r.text();
+        if (r.status !== 201 && !ejemplosError[r.status]) ejemplosError[r.status] = cuerpo.slice(0, 300);
         lat.push(performance.now() - p0);
         estados[r.status] = (estados[r.status] ?? 0) + 1;
-      } catch {
+      } catch (e) {
         errRed++;
+        if (!ejemplosError.red) ejemplosError.red = String(e?.cause?.code ?? e?.message ?? e);
       }
       await new Promise((r) => setTimeout(r, Math.max(0, 10000 - (Date.now() - t0))));
     }
@@ -128,7 +134,7 @@ for (const n of ETAPAS) {
   const r = await etapa(n);
   console.log(JSON.stringify(r));
   resultados.push(r);
-  if (r.api_caida) break;
+  if (r.api_caida || r.fallidas_pct === 100) break;
 }
 // Espera a que el worker vacíe la cola y comprueba consistencia: cada lote 201 quedó en PostgreSQL.
 let pendiente = 0;
@@ -149,6 +155,7 @@ const resumen = {
   criterio: 'p95 ≤ 1000 ms y ≤ 1 % de solicitudes fallidas',
   capacidad: ultimoOk ? `${ultimoOk.dispositivos} dispositivos (${ultimoOk.por_segundo} lotes/s)` : 'ninguna etapa dentro del límite',
   limite_superado_en: primeroMal ? `${primeroMal.dispositivos} dispositivos` : `no se alcanzó con ${Math.max(...ETAPAS)} dispositivos`,
+  ejemplos_error: ejemplosError,
   consistencia: { lotes_201: aceptados, lotes_en_postgresql: enBase, outbox_pendiente_final: pendiente, ok: aceptados === enBase && pendiente === 0 },
   etapas: resultados,
 };

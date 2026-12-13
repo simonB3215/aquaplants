@@ -59,4 +59,4 @@ jobs:
           fail_action: false
           artifact_name: zap-api-activo
       - if: always()
-        run: node scripts/resumen-zap.cjs report_json.json "ZAP API (activo, copia local)"
+        run: node scripts/resumen-zap.cjs report_json.json "ZAP API (activo - copia local)"

@@ -497,7 +497,7 @@ Pedido del usuario: filtrar por mes y por fechas. Selector «Mes» (últimos 12 
 | shared (`permisos.test.ts`: 19 funcionalidades) | **✔** |
 | frontend (nueva `seguridad.test.tsx`: validación 3–10 / 1–1440, valores vigentes, guardar; CRUD sin la pestaña Seguridad) | **95/95 ✔** |
 | `npm run build` (frontend con react-router 7) | **✔** |
-| `npm audit --omit=dev`: react-router | **✔** sin avisos (queda `mongodb`, crítico) |
+| `npm audit --omit=dev --audit-level=high` (react-router 7.18.7 y mongodb 6.10 → 7.10.0) | **✔** 0 vulnerabilidades |
 | API simulada (Administrador): /seguridad muestra 5 / 15 y «Seguridad» en el menú lateral (el CRUD no tiene la pestaña); «12» → «Debe estar entre 3 y 10» sin enviar; «3» → guardado y «Último cambio … por Ana Administradora» | **✔** |
 | backend integración (nueva `configuracion.test.ts`: 403 a Supervisor, 422 fuera de rango, auditoría anterior/nuevo, bloqueo al 3.er intento por 2 min, CHECK en la base) | **Pendiente**: requiere PostgreSQL (se ejecuta en el CI al publicar) |
 | Migración 014 en Supabase | **Pendiente** (requiere aprobación) |

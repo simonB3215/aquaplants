@@ -529,4 +529,44 @@ EXPLAIN ANALYZE — consultas de `HistoricoService` (tabla sin índices vs. índ
 | Detección de huecos de 1 sensor, 30 días | 37,66 ms | 16,87 ms | 2,2× |
 | Última lectura de cada sensor (estado actual) | 136,77 ms | 0,11 ms | 1243× |
 
-Pendiente de la fase 2: pruebas de carga progresivas y prolongadas, OWASP ZAP, y las pruebas manuales (PWA en celulares reales, lector de pantalla NVDA, encuesta SUS).
+### Carga progresiva y prolongada (2026-12-13)
+Flujo `.github/workflows/carga.yml` (ejecución #4, rama `fase2-carga`, commit 8f6364c), script `pruebas/carga/progresiva.mjs`. Base PostgreSQL 16 sin TimescaleDB (como Supabase) en el runner: **no se tocó producción**. AquaBrain virtuales con 5 sensores (pH, CE, temperatura, nivel, caudal), cada uno envía 1 lote de 5 lecturas cada 10 s (como el equipo real); 9 etapas de 5 min (10 → 1200 equipos, **52 min** en total). Cada 5 s se mide CPU y RAM del proceso de la API, conexiones a PostgreSQL y cola de evaluación (outbox) pendiente. Criterio de capacidad: p95 ≤ 1 s y ≤ 1 % de solicitudes fallidas. Dos perfiles: **render-free** (API en un contenedor limitado a 0,1 CPU y 512 MB, los recursos del plan gratuito de Render) y **sin límite** (máquina completa del runner). Captura de una ejecución anterior (hasta 400): `docs/evidencias/capturas/carga-progresiva-400.jpg`.
+
+| Equipos | Lotes/s | render-free: p95 · fallidas · CPU media/máx · RAM máx · outbox máx | sin límite: p95 · fallidas · CPU media/máx · outbox máx |
+|---|---|---|---|
+| 10 | 1 | 10 ms · 0 % · 0,5/2 % · 99 MB · 2 | 16 ms · 0 % · 0,5/2 % · 1 |
+| 25 | 2,5 | 6 ms · 0 % · 0,7/1 % · 102 MB · 2 | 12 ms · 0 % · 0,8/1 % · 2 |
+| 50 | 5 | 6 ms · 0 % · 1,2/2 % · 102 MB · 4 | 7 ms · 0 % · 1,4/2 % · 4 |
+| 100 | 10 | 5 ms · 0 % · 1,8/4 % · 103 MB · 10 | 25 ms · 0 % · 2,6/5 % · 7 |
+| 200 | 20 | 5 ms · 0 % · 3,2/4 % · 103 MB · 22 | 13 ms · 0 % · 4,6/6 % · 14 |
+| 400 | 40 | 174 ms · 0 % · 6,6/9 % · 104 MB · 58 | 23 ms · 0 % · 9/11 % · 35 |
+| **600** | 60 | **775 ms · 0 %** · 9,2/10 % · 104 MB · 7.618 | 112 ms · 0 % · 13,1/16 % · 4.767 |
+| **800** | 80 | **6.822 ms · 30,5 %** (503) · 9,9/10 % · 116 MB · 23.701 | 66 ms · 0 % · 16,5/20 % · 16.075 |
+| 1200 | 120 | 7.477 ms · 74,8 % · 9,9/10 % · 123 MB · 32.380 | 29 ms · 0 % · 22/24 % · 44.084 |
+
+Conclusiones:
+- **Capacidad con los recursos del plan gratuito de Render: 600 equipos (60 lotes/s, 300 lecturas/s)**; el límite se supera en 800, cuando la CPU llega al tope de 0,1 núcleo (9,9/10 %): las solicitudes esperan más de 5 s y la API responde 503 «Servicio de datos no disponible». La memoria nunca pasa de 123 MB (de 512) y las conexiones a PostgreSQL se mantienen en 11–13 (el pool no se agota): **el cuello de botella es la CPU**. Sin límite de CPU la API resistió 1200 equipos con p95 ≤ 112 ms y 0 % de fallas (no se alcanzó el límite).
+- **Cola de evaluación de alertas**: desde 600 equipos el worker no alcanza a evaluar todo (outbox crece a miles); las lecturas quedan guardadas, pero las alertas se generan con retraso. Con 400 equipos o menos la cola se mantiene casi vacía. Mejora posible si se escalara: worker en un proceso aparte (`WORKER_EN_API=false`) o varios workers.
+- **Consistencia**: sin límite, 101.549 lotes aceptados (201) = 101.549 en PostgreSQL; ninguno perdido. En render-free hay 67.706 lotes en PostgreSQL y 67.310 respuestas 201: 396 lotes se guardaron aunque el equipo no recibió la respuesta (tiempo agotado). No es pérdida: el AquaBrain reenvía el lote con el mismo `id_lote` y la API lo trata como duplicado (idempotencia, CP-08).
+- Escala real del proyecto: una torre = 1 AquaBrain. 600 equipos es muy superior a lo previsto.
+
+### OWASP ZAP (2026-12-13)
+Flujo `.github/workflows/zap.yml` (también cada lunes). Resumen en anotaciones públicas; informes HTML/JSON en los artefactos `zap-web-publicada` y `zap-api-activo`.
+| Escaneo | Alto | Medio | Bajo | Informativo |
+|---|---|---|---|---|
+| Web publicada https://aquaplants.vercel.app — **pasivo** (baseline; no ataca ni crea datos) | 0 | 3 | 3 | 5 |
+| API completa (OpenAPI, todas las rutas) — **activo** (inyección SQL, XSS, path traversal, etc.) contra una copia local en el runner, no contra producción | **0** | **0** | **0** | 3 |
+
+Alertas de la web y tratamiento (`vercel.json`, commit 223d573):
+| Alerta ZAP | Riesgo | Tratamiento |
+|---|---|---|
+| CSP: directiva sin respaldo (form-action, base-uri…) | Medio | **Corregido**: se agregan `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `manifest-src`, `worker-src` |
+| Cross-Domain Misconfiguration (`Access-Control-Allow-Origin: *` por defecto de Vercel) | Medio | **Corregido**: CORS limitado a https://aquaplants.vercel.app |
+| CSP: `style-src 'unsafe-inline'` | Medio | **Riesgo aceptado**: la interfaz usa estilos en línea de React (109 usos); no permite ejecutar scripts (script-src sigue siendo 'self') |
+| Permissions-Policy ausente | Bajo | **Corregido**: cámara, micrófono, pagos y USB desactivados |
+| Cross-Origin-Opener-Policy ausente | Bajo | **Corregido**: `same-origin` (+ `Cross-Origin-Resource-Policy: same-origin`) |
+| Cross-Origin-Embedder-Policy ausente | Bajo | Riesgo aceptado: solo es necesaria para funciones de aislamiento (SharedArrayBuffer) que la app no usa |
+
+Verificación de los encabezados nuevos: compilación de producción servida localmente con los mismos encabezados de `vercel.json` y la API simulada → la pantalla Seguridad carga con estilos, el service worker (PWA) queda activo y no hay recursos bloqueados (el aviso «script-src was not explicitly set» ya aparece igual en producción). **✔** Falta repetir ZAP contra la web publicada después de unir los cambios a main.
+
+Pendiente de la fase 2: pruebas manuales (PWA en celulares reales, lector de pantalla NVDA, encuesta SUS).

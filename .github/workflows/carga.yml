@@ -1,0 +1,65 @@
+# Retroalimentación ES3: carga progresiva y prolongada (6 etapas × 5 min) para encontrar el límite
+# de capacidad. Base de pruebas local en el runner (sin tocar producción). Dos perfiles:
+#   render-free: la API limitada a 0,1 CPU y 512 MB (los recursos del plan gratuito de Render);
+#   sin-limite:  la API con toda la máquina del runner.
+# Resultados: anotaciones públicas del job y artefacto «carga-<perfil>».
+name: Carga
+on:
+  workflow_dispatch:
+  push:
+    paths: ['pruebas/carga/progresiva.mjs', '.github/workflows/carga.yml']
+jobs:
+  carga:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        perfil: [render-free, sin-limite]
+    services:
+      postgres:
+        image: postgres:16   # como Supabase: sin TimescaleDB
+        env: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: aquaplants }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 20
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/aquaplants
+      PAYLOADS_DATABASE_URL: postgres://postgres:postgres@localhost:5432/payloads
+      JWT_SECRET: secreto-solo-para-la-prueba-de-carga-0123456789
+      NODE_ENV: development
+      WORKER_EN_API: "true"
+      PORT: "3000"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build:shared && npm run build -w packages/backend
+      - run: PGPASSWORD=postgres psql -h localhost -U postgres -c "CREATE DATABASE payloads"
+      - run: npm run migrate -w packages/backend
+      - name: Iniciar la API (${{ matrix.perfil }})
+        run: |
+          if [ "${{ matrix.perfil }}" = "render-free" ]; then
+            sudo -E env "PATH=$PATH" systemd-run --scope -q -p CPUQuota=10% -p MemoryMax=512M node packages/backend/dist/server.js > api.log 2>&1 &
+          else
+            node packages/backend/dist/server.js > api.log 2>&1 &
+          fi
+          for i in $(seq 1 60); do curl -sf http://localhost:3000/api/v1/health && break; sleep 2; done
+          echo "API_PID=$(pgrep -f 'node packages/backend/dist/server.js' | tail -1)" >> "$GITHUB_ENV"
+      - name: Carga progresiva (10 → 400 dispositivos, 5 min por etapa)
+        env:
+          DB_URL: postgres://postgres:postgres@localhost:5432/aquaplants
+          PERFIL: ${{ matrix.perfil }}
+          SALIDA: docs/evidencias/carga-progresiva-${{ matrix.perfil }}.json
+        run: node pruebas/carga/progresiva.mjs
+      - if: always()
+        name: Resultados como anotaciones
+        run: |
+          node -e "
+          const r=require('./docs/evidencias/carga-progresiva-${{ matrix.perfil }}.json');
+          console.log('::notice title=Carga ${{ matrix.perfil }}: capacidad::'+r.capacidad+' · límite superado en: '+r.limite_superado_en+' · consistencia '+(r.consistencia.ok?'OK':'FALLA')+' ('+r.consistencia.lotes_201+' lotes 201 = '+r.consistencia.lotes_en_postgresql+' en PostgreSQL) · '+r.duracion_total_min+' min');
+          console.log('::notice title=Carga ${{ matrix.perfil }}: etapas::'+r.etapas.map(e=>e.dispositivos+' disp: '+e.por_segundo+' lotes/s, p95 '+e.latencia_ms.p95+' ms, fallidas '+e.fallidas_pct+' %, CPU '+e.cpu_pct.media+'/'+e.cpu_pct.max+' %, RAM máx '+e.memoria_mb.max+' MB, conexiones PG '+e.conexiones_pg_max+', outbox máx '+e.outbox_pendiente_max).join('%0A'));
+          "
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: carga-${{ matrix.perfil }}, path: "docs/evidencias/carga-progresiva-*.json\napi.log", retention-days: 90 }

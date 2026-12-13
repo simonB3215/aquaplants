@@ -15,7 +15,8 @@
     "seed": "tsx src/scripts/seed.ts",
     "admin:principal": "tsx src/scripts/principal.ts",
     "demo:personas": "tsx src/scripts/demoPersonas.ts",
-    "test": "node --experimental-vm-modules ../../node_modules/jest/bin/jest.js --runInBand"
+    "test": "node --experimental-vm-modules ../../node_modules/jest/bin/jest.js --runInBand",
+    "test:cobertura": "node --experimental-vm-modules ../../node_modules/jest/bin/jest.js --runInBand --coverage --coverageProvider=v8 --collectCoverageFrom=src/**/*.ts --coverageReporters=text-summary --coverageReporters=json-summary --coverageDirectory=../../docs/evidencias/cobertura-backend"
   },
   "dependencies": {
     "@aquaplants/shared": "0.1.0",

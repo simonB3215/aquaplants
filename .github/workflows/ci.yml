@@ -21,7 +21,13 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run typecheck
-      - run: npm test
+      # Pruebas con cobertura; deja la evidencia en docs/evidencias (JSON) y un resumen en la página del job.
+      - run: npm run test:cobertura
+      - if: always()
+        run: node scripts/resumen-ci.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: evidencias-pruebas, path: docs/evidencias, retention-days: 90 }
       - run: npm run build -w packages/frontend
       # Falla si aparece una vulnerabilidad alta o crítica en dependencias de producción.
       - run: npm audit --omit=dev --audit-level=high

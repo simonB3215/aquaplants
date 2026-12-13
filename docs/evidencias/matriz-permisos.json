@@ -1,0 +1,892 @@
+{
+  "ejecutado_en": "2026-12-13T19:51:01.666Z",
+  "celdas": 110,
+  "cubiertas_aparte": {
+    "telemetria.enviar": "solo credencial de dispositivo: todo JWT humano recibe 401 (abajo y NEG-12 en api.test.ts)",
+    "sesion.iniciar": "ruta pública /auth/login, común a los 5 perfiles",
+    "alertas.resolver_critica": "depende de la severidad guardada: NEG-01 / CP-11 en api.test.ts",
+    "administradores.gestionar": "se decide en el servicio por el rol a crear (abajo y RN-12 en rolesAnexoC.test.ts)"
+  },
+  "resultados": [
+    {
+      "funcionalidad": "estado.ver",
+      "accion": "leer",
+      "rol": "encargado",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "estado.ver",
+      "accion": "leer",
+      "rol": "supervisor",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "estado.ver",
+      "accion": "leer",
+      "rol": "tecnico",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "estado.ver",
+      "accion": "leer",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "estado.ver",
+      "accion": "leer",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "alertas.ver",
+      "accion": "leer",
+      "rol": "encargado",
+      "esperado": "permitido",
+      "http": 500,
+      "ok": true
+    },
+    {
+      "funcionalidad": "alertas.ver",
+      "accion": "leer",
+      "rol": "supervisor",
+      "esperado": "permitido",
+      "http": 500,
+      "ok": true
+    },
+    {
+      "funcionalidad": "alertas.ver",
+      "accion": "leer",
+      "rol": "tecnico",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "alertas.ver",
+      "accion": "leer",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 500,
+      "ok": true
+    },
+    {
+      "funcionalidad": "alertas.ver",
+      "accion": "leer",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 500,
+      "ok": true
+    },
+    {
+      "funcionalidad": "alertas.resolver_advertencia",
+      "accion": "escribir",
+      "rol": "encargado",
+      "esperado": "permitido",
+      "http": 404,
+      "ok": true
+    },
+    {
+      "funcionalidad": "alertas.resolver_advertencia",
+      "accion": "escribir",
+      "rol": "supervisor",
+      "esperado": "permitido",
+      "http": 404,
+      "ok": true
+    },
+    {
+      "funcionalidad": "alertas.resolver_advertencia",
+      "accion": "escribir",
+      "rol": "tecnico",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "alertas.resolver_advertencia",
+      "accion": "escribir",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 404,
+      "ok": true
+    },
+    {
+      "funcionalidad": "alertas.resolver_advertencia",
+      "accion": "escribir",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 404,
+      "ok": true
+    },
+    {
+      "funcionalidad": "historicos.consultar",
+      "accion": "leer",
+      "rol": "encargado",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "historicos.consultar",
+      "accion": "leer",
+      "rol": "supervisor",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "historicos.consultar",
+      "accion": "leer",
+      "rol": "tecnico",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "historicos.consultar",
+      "accion": "leer",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "historicos.consultar",
+      "accion": "leer",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "historicos.comparar_exportar",
+      "accion": "escribir",
+      "rol": "encargado",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "historicos.comparar_exportar",
+      "accion": "escribir",
+      "rol": "supervisor",
+      "esperado": "permitido",
+      "http": 404,
+      "ok": true
+    },
+    {
+      "funcionalidad": "historicos.comparar_exportar",
+      "accion": "escribir",
+      "rol": "tecnico",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "historicos.comparar_exportar",
+      "accion": "escribir",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 404,
+      "ok": true
+    },
+    {
+      "funcionalidad": "historicos.comparar_exportar",
+      "accion": "escribir",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 404,
+      "ok": true
+    },
+    {
+      "funcionalidad": "umbrales.gestionar",
+      "accion": "leer",
+      "rol": "encargado",
+      "esperado": "permitido",
+      "http": 404,
+      "ok": true
+    },
+    {
+      "funcionalidad": "umbrales.gestionar",
+      "accion": "leer",
+      "rol": "supervisor",
+      "esperado": "permitido",
+      "http": 404,
+      "ok": true
+    },
+    {
+      "funcionalidad": "umbrales.gestionar",
+      "accion": "leer",
+      "rol": "tecnico",
+      "esperado": "permitido",
+      "http": 404,
+      "ok": true
+    },
+    {
+      "funcionalidad": "umbrales.gestionar",
+      "accion": "leer",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 404,
+      "ok": true
+    },
+    {
+      "funcionalidad": "umbrales.gestionar",
+      "accion": "leer",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 404,
+      "ok": true
+    },
+    {
+      "funcionalidad": "umbrales.gestionar",
+      "accion": "escribir",
+      "rol": "encargado",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "umbrales.gestionar",
+      "accion": "escribir",
+      "rol": "supervisor",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "umbrales.gestionar",
+      "accion": "escribir",
+      "rol": "tecnico",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "umbrales.gestionar",
+      "accion": "escribir",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "umbrales.gestionar",
+      "accion": "escribir",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "infraestructura.gestionar",
+      "accion": "leer",
+      "rol": "encargado",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "infraestructura.gestionar",
+      "accion": "leer",
+      "rol": "supervisor",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "infraestructura.gestionar",
+      "accion": "leer",
+      "rol": "tecnico",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "infraestructura.gestionar",
+      "accion": "leer",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "infraestructura.gestionar",
+      "accion": "leer",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "infraestructura.gestionar",
+      "accion": "escribir",
+      "rol": "encargado",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "infraestructura.gestionar",
+      "accion": "escribir",
+      "rol": "supervisor",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "infraestructura.gestionar",
+      "accion": "escribir",
+      "rol": "tecnico",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "infraestructura.gestionar",
+      "accion": "escribir",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "infraestructura.gestionar",
+      "accion": "escribir",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "usuarios.gestionar",
+      "accion": "escribir",
+      "rol": "encargado",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "usuarios.gestionar",
+      "accion": "escribir",
+      "rol": "supervisor",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "usuarios.gestionar",
+      "accion": "escribir",
+      "rol": "tecnico",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "usuarios.gestionar",
+      "accion": "escribir",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "usuarios.gestionar",
+      "accion": "escribir",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "auditoria.consultar",
+      "accion": "leer",
+      "rol": "encargado",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "auditoria.consultar",
+      "accion": "leer",
+      "rol": "supervisor",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "auditoria.consultar",
+      "accion": "leer",
+      "rol": "tecnico",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "auditoria.consultar",
+      "accion": "leer",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 500,
+      "ok": true
+    },
+    {
+      "funcionalidad": "auditoria.consultar",
+      "accion": "leer",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 500,
+      "ok": true
+    },
+    {
+      "funcionalidad": "cultivos.gestionar",
+      "accion": "leer",
+      "rol": "encargado",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "cultivos.gestionar",
+      "accion": "leer",
+      "rol": "supervisor",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "cultivos.gestionar",
+      "accion": "leer",
+      "rol": "tecnico",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "cultivos.gestionar",
+      "accion": "leer",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "cultivos.gestionar",
+      "accion": "leer",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "cultivos.gestionar",
+      "accion": "escribir",
+      "rol": "encargado",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "cultivos.gestionar",
+      "accion": "escribir",
+      "rol": "supervisor",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "cultivos.gestionar",
+      "accion": "escribir",
+      "rol": "tecnico",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "cultivos.gestionar",
+      "accion": "escribir",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "cultivos.gestionar",
+      "accion": "escribir",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "incidencias.atender",
+      "accion": "leer",
+      "rol": "encargado",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "incidencias.atender",
+      "accion": "leer",
+      "rol": "supervisor",
+      "esperado": "permitido",
+      "http": 500,
+      "ok": true
+    },
+    {
+      "funcionalidad": "incidencias.atender",
+      "accion": "leer",
+      "rol": "tecnico",
+      "esperado": "permitido",
+      "http": 500,
+      "ok": true
+    },
+    {
+      "funcionalidad": "incidencias.atender",
+      "accion": "leer",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 500,
+      "ok": true
+    },
+    {
+      "funcionalidad": "incidencias.atender",
+      "accion": "leer",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 500,
+      "ok": true
+    },
+    {
+      "funcionalidad": "incidencias.atender",
+      "accion": "escribir",
+      "rol": "encargado",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "incidencias.atender",
+      "accion": "escribir",
+      "rol": "supervisor",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "incidencias.atender",
+      "accion": "escribir",
+      "rol": "tecnico",
+      "esperado": "permitido",
+      "http": 404,
+      "ok": true
+    },
+    {
+      "funcionalidad": "incidencias.atender",
+      "accion": "escribir",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 404,
+      "ok": true
+    },
+    {
+      "funcionalidad": "incidencias.atender",
+      "accion": "escribir",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 404,
+      "ok": true
+    },
+    {
+      "funcionalidad": "clientes.gestionar",
+      "accion": "leer",
+      "rol": "encargado",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "clientes.gestionar",
+      "accion": "leer",
+      "rol": "supervisor",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "clientes.gestionar",
+      "accion": "leer",
+      "rol": "tecnico",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "clientes.gestionar",
+      "accion": "leer",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "clientes.gestionar",
+      "accion": "leer",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "clientes.gestionar",
+      "accion": "escribir",
+      "rol": "encargado",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "clientes.gestionar",
+      "accion": "escribir",
+      "rol": "supervisor",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "clientes.gestionar",
+      "accion": "escribir",
+      "rol": "tecnico",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "clientes.gestionar",
+      "accion": "escribir",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "clientes.gestionar",
+      "accion": "escribir",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "especies.gestionar",
+      "accion": "leer",
+      "rol": "encargado",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "especies.gestionar",
+      "accion": "leer",
+      "rol": "supervisor",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "especies.gestionar",
+      "accion": "leer",
+      "rol": "tecnico",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "especies.gestionar",
+      "accion": "leer",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "especies.gestionar",
+      "accion": "leer",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "especies.gestionar",
+      "accion": "escribir",
+      "rol": "encargado",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "especies.gestionar",
+      "accion": "escribir",
+      "rol": "supervisor",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "especies.gestionar",
+      "accion": "escribir",
+      "rol": "tecnico",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "especies.gestionar",
+      "accion": "escribir",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "especies.gestionar",
+      "accion": "escribir",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "informes.gestion",
+      "accion": "escribir",
+      "rol": "encargado",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "informes.gestion",
+      "accion": "escribir",
+      "rol": "supervisor",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "informes.gestion",
+      "accion": "escribir",
+      "rol": "tecnico",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "informes.gestion",
+      "accion": "escribir",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "informes.gestion",
+      "accion": "escribir",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "seguridad.configurar",
+      "accion": "leer",
+      "rol": "encargado",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "seguridad.configurar",
+      "accion": "leer",
+      "rol": "supervisor",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "seguridad.configurar",
+      "accion": "leer",
+      "rol": "tecnico",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "seguridad.configurar",
+      "accion": "leer",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "seguridad.configurar",
+      "accion": "leer",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 200,
+      "ok": true
+    },
+    {
+      "funcionalidad": "seguridad.configurar",
+      "accion": "escribir",
+      "rol": "encargado",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "seguridad.configurar",
+      "accion": "escribir",
+      "rol": "supervisor",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "seguridad.configurar",
+      "accion": "escribir",
+      "rol": "tecnico",
+      "esperado": "denegado",
+      "http": 403,
+      "ok": true
+    },
+    {
+      "funcionalidad": "seguridad.configurar",
+      "accion": "escribir",
+      "rol": "administrador",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    },
+    {
+      "funcionalidad": "seguridad.configurar",
+      "accion": "escribir",
+      "rol": "administrador_principal",
+      "esperado": "permitido",
+      "http": 422,
+      "ok": true
+    }
+  ]
+}

@@ -22,6 +22,7 @@
     "dev:worker": "npm run dev:worker -w packages/backend",
     "dev:web": "npm run dev -w packages/frontend",
     "sim": "npm run start -w packages/simulador",
-    "test": "npm run build:shared && npm test -w packages/shared && npm test -w packages/backend && npm test -w packages/simulador && npm test -w packages/frontend"
+    "test": "npm run build:shared && npm test -w packages/shared && npm test -w packages/backend && npm test -w packages/simulador && npm test -w packages/frontend",
+    "test:cobertura": "npm run build:shared && npm test -w packages/shared && npm run test:cobertura -w packages/backend && npm test -w packages/simulador && npm run test:cobertura -w packages/frontend"
   }
 }

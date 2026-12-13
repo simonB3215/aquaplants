@@ -220,6 +220,14 @@ export const EditarEspecieSchema = z.object({
   estado: z.enum(['activo', 'baja']).optional(),
 });
 
+// ---------- Parámetros de seguridad (Administrador) ----------
+export const ConfiguracionSeguridadSchema = z
+  .object({
+    login_max_intentos: z.number().int().min(3, 'Mínimo 3 intentos').max(10, 'Máximo 10 intentos').optional(),
+    login_bloqueo_min: z.number().int().min(1, 'Mínimo 1 minuto').max(1440, 'Máximo 1440 minutos (24 h)').optional(),
+  })
+  .refine((d) => d.login_max_intentos !== undefined || d.login_bloqueo_min !== undefined, { message: 'Indique al menos un valor' });
+
 // ---------- D-37 Incidencias de equipos (RN-13) ----------
 export const ESTADOS_INCIDENCIA = ['abierta', 'en_atencion', 'cerrada'] as const;
 export const FiltroIncidenciasSchema = z.object({

@@ -7,6 +7,7 @@ import type { Config } from '../config.js';
 import { ErrorApp, NoAutenticadoError, ReglaNegocioError } from '../errores.js';
 import { auditar, registrarEvento } from './auditoria.js';
 import { CorreosCuentaService } from './correosCuentaService.js';
+import type { ConfiguracionService } from './configuracionService.js';
 
 export interface UsuarioToken {
   id_usuario: number;
@@ -61,7 +62,15 @@ export class AuthService {
   constructor(
     private readonly db: IBaseDatos,
     private readonly cfg: Config,
+    /** Intentos y minutos de bloqueo editables por el Administrador (migración 014). */
+    private readonly configuracion?: ConfiguracionService,
   ) {}
+
+  private async limitesLogin() {
+    if (!this.configuracion) return { intentos: this.cfg.LOGIN_MAX_INTENTOS, minutos: this.cfg.LOGIN_BLOQUEO_MIN };
+    const c = await this.configuracion.seguridad();
+    return { intentos: c.login_max_intentos, minutos: c.login_bloqueo_min };
+  }
 
   async login(email: string, password: string, ip: string | null): Promise<Ingreso> {
     const r = await this.db.query<{
@@ -97,19 +106,20 @@ export class AuthService {
     const ok = await bcrypt.compare(password, u.hash_password);
     if (!ok || !u.activo) {
       if (u.activo) {
+        const limites = await this.limitesLogin();
         const intentos = u.intentos_fallidos + 1;
-        const bloquear = intentos >= this.cfg.LOGIN_MAX_INTENTOS;
+        const bloquear = intentos >= limites.intentos;
         await this.db.transaccion(async (tx) => {
           await tx.query(
             `UPDATE usuario SET intentos_fallidos = $2,
                     bloqueado_hasta = CASE WHEN $3 THEN now() + make_interval(mins => $4) ELSE bloqueado_hasta END
               WHERE id_usuario = $1`,
-            [u.id_usuario, bloquear ? 0 : intentos, bloquear, this.cfg.LOGIN_BLOQUEO_MIN],
+            [u.id_usuario, bloquear ? 0 : intentos, bloquear, limites.minutos],
           );
           await auditar(tx, { id_usuario: u.id_usuario, ip }, bloquear ? 'login_bloqueo' : 'login_fallido', 'usuario', u.id_usuario, { intentos });
         });
         if (bloquear) {
-          throw new ErrorApp(423, 'CUENTA_BLOQUEADA', `Cuenta bloqueada durante ${this.cfg.LOGIN_BLOQUEO_MIN} minutos por intentos fallidos`);
+          throw new ErrorApp(423, 'CUENTA_BLOQUEADA', `Cuenta bloqueada durante ${limites.minutos} minutos por intentos fallidos`);
         }
       }
       throw new NoAutenticadoError(MENSAJE_GENERICO, 'CREDENCIALES_INVALIDAS');

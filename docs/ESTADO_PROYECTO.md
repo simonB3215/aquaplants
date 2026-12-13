@@ -1,6 +1,9 @@
 # Estado del proyecto — AquaPlants / AquaBrain
 
-_Última actualización: 2026-11-23 (sesión 8, PC Windows del usuario). Abrir este archivo al comenzar cada sesión._
+_Última actualización: 2026-12-13 (sesión 10, PC Windows del usuario). Abrir este archivo al comenzar cada sesión._
+
+## Sesión 10 — Retroalimentación ES3, fase 1 (2026-12-13, D-41)
+El Administrador cambia en **Gestión → Seguridad** (menú lateral; no está en el CRUD) los intentos fallidos (3–10) y los minutos de bloqueo (1–1440) del inicio de sesión, sin tocar el código; cada cambio queda en Auditoría. Migración **014** (`configuracion`): **falta aplicarla en Supabase** (requiere aprobación del usuario) antes de publicar. `react-router-dom` actualizado a 7.18.7 (se resuelven sus avisos de `npm audit`). Pendiente: `mongodb` 6.10 tiene un aviso crítico (solo se usa si `MONGO_URL`; producción usa Neon). Plan completo de la retroalimentación: fases 2 a 5 (pruebas, operación, evidencias, informe). Pruebas en `docs/PRUEBAS.md` (sesión 10).
 
 ## Sesión 9 — Menú lateral con desplazamiento y filtro por mes (2026-11-24)
 Filtro **por mes** (últimos 12 meses) además del filtro por fechas en Informe de gestión, Históricos y Comparar/Exportar; y en **CRUD → Cultivos** filtro por fecha de inicio (mes o rango) y especie; en **Torres** y **CRUD → Torres y equipos** filtro por lectura actual (temperatura, pH…: más alta/baja primero, mayor/menor o igual que). **Tiempo de cosecha** (días de cultivo) en tarjetas, ficha de torre y filtro de Torres (solo app principal); aviso «un cultivo por torre: otro lote = otra torre»; **cosecha estimada y duración por especie** (promedio del historial, opción A; la opción B con días por especie queda como posible mejora). Solo frontend.

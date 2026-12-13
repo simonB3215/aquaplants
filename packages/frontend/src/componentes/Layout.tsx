@@ -17,6 +17,7 @@ import {
   LogOut,
   Menu,
   ServerCrash,
+  ShieldCheck,
   SlidersHorizontal,
   Sprout,
   UserRound,
@@ -63,6 +64,7 @@ function itemsPara(puede: ReturnType<typeof useSesion>['puede'], rol: string, de
   if (puede('informes.gestion')) items.push({ ruta: '/informe', texto: 'Informe de gestión', icono: FileText, grupo: 'Gestión' });
   // Apartado único para la demostración final: todas las entidades con su CRUD en pestañas.
   if (puede('clientes.gestionar')) items.push({ ruta: '/crud', texto: 'CRUD', icono: Database, grupo: 'Gestión' });
+  if (puede('seguridad.configurar')) items.push({ ruta: '/seguridad', texto: 'Seguridad', icono: ShieldCheck, grupo: 'Gestión' });
   if (puede('auditoria.consultar', 'leer')) items.push({ ruta: '/auditoria', texto: 'Auditoría', icono: ClipboardList, grupo: 'Gestión' });
   if (demo && puede('clientes.gestionar')) items.push({ ruta: '/demo', texto: 'Demostración', icono: FlaskConical, grupo: 'Gestión' });
   // Barra inferior: máximo 5 destinos (4 + «Más»); Perfil y el resto quedan en «Más».

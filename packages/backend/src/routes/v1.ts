@@ -7,6 +7,7 @@ import {
   BajaSchema,
   CambiarPasswordSchema,
   CerrarIncidenciaSchema,
+  ConfiguracionSeguridadSchema,
   ClienteSchema,
   EditarClienteSchema,
   EditarEspecieSchema,
@@ -397,6 +398,16 @@ export function rutasV1(s: Servicios, cfg: Config): Router {
     permitir('especies.gestionar'),
     validar(EditarEspecieSchema),
     h(async (req, res) => void res.json(await s.especies.editar(ctx(req), idParam(req), req.body))),
+  );
+
+  // ------------------------------------------------------------ Parámetros de seguridad (Administrador)
+  r.get('/configuracion/seguridad', auth, permitir('seguridad.configurar', 'leer'), h(async (_req, res) => void res.json(await s.configuracion.seguridad())));
+  r.patch(
+    '/configuracion/seguridad',
+    auth,
+    permitir('seguridad.configurar'),
+    validar(ConfiguracionSeguridadSchema),
+    h(async (req, res) => void res.json(await s.configuracion.editarSeguridad(ctx(req), req.body))),
   );
 
   // ------------------------------------------------------------ D-37 Incidencias de equipos (RN-13)

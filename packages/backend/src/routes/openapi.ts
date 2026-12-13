@@ -129,6 +129,10 @@ export const openapi = {
       post: { summary: 'Crear especie con sus rangos de referencia', security: seg, responses: { 201: ok('Creada'), 409: err('Nombre duplicado'), 422: err('Rango inválido') } },
     },
     '/especies/{id}': { patch: { summary: 'Editar, cambiar rangos, dar de baja (sin cultivos en curso) o reactivar una especie', security: seg, responses: { 200: ok('Editada'), 409: err('Especie en uso o nombre duplicado') } } },
+    '/configuracion/seguridad': {
+      get: { summary: 'Intentos fallidos de login y minutos de bloqueo vigentes (Administradores)', security: seg, responses: { 200: ok('Parámetros'), 403: err('Rol') } },
+      patch: { summary: 'Cambiar intentos (3–10) o minutos de bloqueo (1–1440); queda en Auditoría', security: seg, responses: { 200: ok('Guardado'), 403: err('Rol'), 422: err('Fuera de rango') } },
+    },
     '/clientes/{id}': { patch: { summary: 'D-37 Renombrar o dar de baja un cliente (sin torres ni usuarios activos)', security: seg, responses: { 200: ok('Editado'), 409: err('Cliente en uso') } } },
     '/incidencias': { get: { summary: 'D-37 Incidencias de equipos (RN-13): Técnico, Supervisor (lectura) y Administradores', security: seg, responses: { 200: ok('Paginado') } } },
     '/incidencias/{id}/atender': { patch: { summary: 'D-37 Tomar la incidencia (queda en atención)', security: seg, responses: { 200: ok('En atención'), 409: err('Ya en atención o cerrada') } } },

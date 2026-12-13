@@ -50,6 +50,8 @@ export const FUNCIONALIDADES = {
   'especies.gestionar': fila('CU-10', 'no', 'no', 'no', 'si'),
   // Informe de gestión (Evaluación 3): resumen del periodo. El Supervisor lo ve solo de su cliente.
   'informes.gestion': fila('CU-11', 'no', 'si', 'no', 'si'),
+  // Intentos fallidos y minutos de bloqueo del login, editables sin tocar el código (retroalimentación ES3).
+  'seguridad.configurar': fila('CU-02', 'no', 'no', 'no', 'si'),
   'administradores.gestionar': { ...fila('RN-12', 'no', 'no', 'no', 'no'), administrador_principal: 'si' },
 } as const satisfies Record<string, Fila>;
 

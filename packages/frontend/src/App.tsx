@@ -13,6 +13,7 @@ import { Alertas } from './paginas/Alertas';
 import { Continuidad } from './paginas/Continuidad';
 import { Auditoria, Clientes, Infraestructura, Perfil, Umbrales, Usuarios } from './paginas/Gestion';
 import { Especies } from './paginas/Especies';
+import { Seguridad } from './paginas/Seguridad';
 import { Incidencias } from './paginas/Incidencias';
 import { OlvideContrasena, RestablecerContrasena } from './paginas/Recuperar';
 import { ConfirmarRegistro, Registro } from './paginas/Registro';
@@ -79,6 +80,7 @@ function Rutas() {
         <Route path="usuarios" element={<Requiere f="usuarios.gestionar"><Usuarios /></Requiere>} />
         <Route path="clientes" element={<Requiere f="clientes.gestionar" accion="leer"><Clientes /></Requiere>} />
         <Route path="especies" element={<Requiere f="especies.gestionar" accion="leer"><Especies /></Requiere>} />
+        <Route path="seguridad" element={<Requiere f="seguridad.configurar"><Seguridad /></Requiere>} />
         <Route path="auditoria" element={<Requiere f="auditoria.consultar" accion="leer"><Auditoria /></Requiere>} />
         <Route path="informe" element={<Requiere f="informes.gestion"><Informe /></Requiere>} />
         <Route path="crud" element={<Requiere f="clientes.gestionar"><Crud /></Requiere>} />

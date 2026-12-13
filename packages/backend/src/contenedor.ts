@@ -22,6 +22,7 @@ import { ContinuidadService } from './services/continuidadService.js';
 import { DemoService } from './services/demoService.js';
 import { ClienteService } from './services/clienteService.js';
 import { EspecieService } from './services/especieService.js';
+import { ConfiguracionService } from './services/configuracionService.js';
 import { InformeService } from './services/informeService.js';
 import { IncidenciaService } from './services/incidenciaService.js';
 
@@ -34,7 +35,8 @@ export function crearServicios(cfg: Config, deps?: { db?: IBaseDatos; payloads?:
   const notificador = deps?.notificador ?? crearNotificador(cfg);
   const mediciones = new PgMedicionRepo();
   const outbox = new PgOutbox(db);
-  const auth = new AuthService(db, cfg);
+  const configuracion = new ConfiguracionService(db, cfg);
+  const auth = new AuthService(db, cfg, configuracion);
   return {
     db,
     payloads,
@@ -55,6 +57,7 @@ export function crearServicios(cfg: Config, deps?: { db?: IBaseDatos; payloads?:
     demo: new DemoService(cfg, db),
     clientes: new ClienteService(db),
     especies: new EspecieService(db),
+    configuracion,
     informes: new InformeService(db),
     incidencias: new IncidenciaService(db),
   };

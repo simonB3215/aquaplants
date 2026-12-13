@@ -487,3 +487,18 @@ Pedido del usuario: filtrar por mes y por fechas. Selector «Mes» (últimos 12 
 | API simulada (Técnico): sin tabla ni estimación | **✔** |
 | Móvil 375 px | **✔** sin desplazamiento horizontal |
 | En producción | **Publicado** |
+
+## Sesión 10 — Retroalimentación ES3, fase 1 (2026-12-13, D-41)
+
+**Intentos fallidos y tiempo de bloqueo editables** (menú lateral → Seguridad, solo Administradores; no aparece en el CRUD; migración 014; cambios en Auditoría) y **react-router-dom 7.18.7**.
+| Verificación | Resultado |
+|---|---|
+| `npm run typecheck` (backend y frontend) | **✔** |
+| shared (`permisos.test.ts`: 19 funcionalidades) | **✔** |
+| frontend (nueva `seguridad.test.tsx`: validación 3–10 / 1–1440, valores vigentes, guardar; CRUD sin la pestaña Seguridad) | **95/95 ✔** |
+| `npm run build` (frontend con react-router 7) | **✔** |
+| `npm audit --omit=dev`: react-router | **✔** sin avisos (queda `mongodb`, crítico) |
+| API simulada (Administrador): /seguridad muestra 5 / 15 y «Seguridad» en el menú lateral (el CRUD no tiene la pestaña); «12» → «Debe estar entre 3 y 10» sin enviar; «3» → guardado y «Último cambio … por Ana Administradora» | **✔** |
+| backend integración (nueva `configuracion.test.ts`: 403 a Supervisor, 422 fuera de rango, auditoría anterior/nuevo, bloqueo al 3.er intento por 2 min, CHECK en la base) | **Pendiente**: requiere PostgreSQL (se ejecuta en el CI al publicar) |
+| Migración 014 en Supabase | **Pendiente** (requiere aprobación) |
+| En producción | **Pendiente** |

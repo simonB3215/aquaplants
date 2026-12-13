@@ -46,6 +46,8 @@ Límites del plan gratuito (a tener en cuenta en la presentación):
 `database/permisos.sql` se aplica al final de **cada** migración (idempotente). **Pendiente**: `.env.nube.example` conecta la API con el usuario `postgres` de Supabase; para cumplir D-27 la API debería usar `app_rw`.
 
 ## Respaldo y restauración (ES2 Tabla 16, CP-29)
+> RPO/RTO, monitoreo, ambientes y recomendaciones (retroalimentación ES3): ver `docs/OPERACION.md`.
+
 El respaldo cifrado con `age` y la prueba de restauración (D-26, CP-29 aprobada en la sesión 3) se ejecutaban en contenedores Docker y **se retiraron**. Con Supabase + Neon queda **pendiente** definir el respaldo (copias del proveedor según el plan contratado, o `pg_dump` cifrado programado desde un PC/servidor) y repetir la prueba de restauración. El aviso por correo `respaldo_fallido` del worker sigue disponible si se registra un respaldo fallido en `respaldo_registro`.
 
 ## TimescaleDB: políticas (Tabla 40)

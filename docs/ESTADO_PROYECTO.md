@@ -2,6 +2,9 @@
 
 _Última actualización: 2026-12-13 (sesión 10, PC Windows del usuario). Abrir este archivo al comenzar cada sesión._
 
+## Sesión 10 — Retroalimentación ES3, fase 5: textos del informe (2026-12-13)
+Nuevo Word `D:\aquaplants\AquaPlants_ES3_Complementos_Retroalimentacion.docx` (fuera del repositorio; no se tocó el informe final): ER de las entidades de apoyo (figura) y su diccionario de datos, comparación MongoDB vs PostgreSQL, seguridad (D-41, sesiones JWT, matriz 110/110, ZAP), protocolo completo CP-01…CP-29 y CC-01…CC-12 con responsable/fecha/tiempo/evidencia, CP-13 reclasificada «aprobada con observaciones», cobertura, EXPLAIN, carga progresiva, Tabla 18 actualizada, 11 recomendaciones con responsable/plazo/indicador, RPO/RTO, monitoreo, ambientes, matriz de trazabilidad con implementación y anexo de las 42 decisiones. Sin mencionar herramientas de IA ni archivos .md. Pendiente del equipo: insertar en el informe, renumerar tablas/figuras, formato APA, Kanban, commits de Jesús; fase 4 (capturas de producción por rol, PDF/CSV desde la nube) requiere que el usuario inicie sesión.
+
 ## Sesión 10 — Retroalimentación ES3, fase 3: operación (2026-12-13)
 Solo documentación (decisión del usuario: sin pruebas en Supabase/Neon y sin respaldos propios): nuevo `docs/OPERACION.md` con **RPO/RTO** de Supabase, Neon y Render (incluida la caída simultánea de los tres), límites del **plan gratuito de Render** (capacidad medida 600 equipos, reposo, horas mensuales, pausa de Supabase), **monitoreo** (`/health` con outbox, pantalla Continuidad, métricas de Render y Supabase, umbrales), **ambientes** desarrollo / pruebas (CI con bases temporales) / producción y 6 recomendaciones con responsable, plazo e indicador. Sin cambios de código.
 

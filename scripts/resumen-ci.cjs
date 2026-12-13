@@ -44,6 +44,17 @@ if (e) {
   for (const r of e.resultados) out.push(`| ${r.consulta} | ${r.sin_indices.ms} | ${r.con_indices.ms} | ${r.mejora} | ${r.con_indices.indices.join(', ')} |`);
 }
 
+// Avisos públicos (anotaciones del job): se ven en la página de la ejecución sin iniciar sesión.
+const avisos = [];
+if (b) avisos.push(['Pruebas backend', `${b.aprobadas}/${b.total} aprobadas, ${b.fallidas} fallidas`]);
+for (const [nombre, dir] of [['backend', 'cobertura-backend'], ['frontend', 'cobertura-frontend']]) {
+  const c = leer(`${dir}/coverage-summary.json`);
+  if (c) avisos.push([`Cobertura ${nombre}`, `líneas ${pct(c.total.lines)} · ramas ${pct(c.total.branches)} · funciones ${pct(c.total.functions)}`]);
+}
+if (m) avisos.push(['Matriz de privilegios', `${m.resultados.filter((r) => r.ok).length}/${m.resultados.length} celdas correctas`]);
+if (e) avisos.push(['EXPLAIN ANALYZE (sin → con índices)', e.resultados.map((r) => `${r.consulta}: ${r.sin_indices.ms} ms → ${r.con_indices.ms} ms (${r.mejora})`).join('%0A')]);
+if (process.env.GITHUB_ACTIONS) for (const [t, x] of avisos) console.log(`::notice title=${t}::${x}`);
+
 const texto = out.join('\n') + '\n';
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, texto);
 else process.stdout.write(texto);

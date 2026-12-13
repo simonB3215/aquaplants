@@ -499,6 +499,6 @@ Pedido del usuario: filtrar por mes y por fechas. Selector «Mes» (últimos 12 
 | `npm run build` (frontend con react-router 7) | **✔** |
 | `npm audit --omit=dev --audit-level=high` (react-router 7.18.7 y mongodb 6.10 → 7.10.0) | **✔** 0 vulnerabilidades |
 | API simulada (Administrador): /seguridad muestra 5 / 15 y «Seguridad» en el menú lateral (el CRUD no tiene la pestaña); «12» → «Debe estar entre 3 y 10» sin enviar; «3» → guardado y «Último cambio … por Ana Administradora» | **✔** |
-| backend integración (nueva `configuracion.test.ts`: 403 a Supervisor, 422 fuera de rango, auditoría anterior/nuevo, bloqueo al 3.er intento por 2 min, CHECK en la base) | **Pendiente**: requiere PostgreSQL (se ejecuta en el CI al publicar) |
-| Migración 014 en Supabase | **Pendiente** (requiere aprobación) |
-| En producción | **Pendiente** |
+| backend integración (nueva `configuracion.test.ts`: 403 a Supervisor, 422 fuera de rango, auditoría anterior/nuevo, bloqueo al 3.er intento por 2 min, CHECK en la base) | **✔** en el CI (commit 71fb28e; CI completo verde en 60578eb) |
+| Migración 014 en Supabase (tras reactivar el proyecto, que estaba pausado) | **✔** aplicada; `configuracion` = 5 intentos / 15 min |
+| Producción: `/health` ok (PostgreSQL y almacén de payloads); `/configuracion/seguridad` responde 401 sin sesión; Vercel con la pantalla Seguridad | **Publicado** |

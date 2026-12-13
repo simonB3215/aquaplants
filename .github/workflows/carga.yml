@@ -4,10 +4,9 @@
 #   sin-limite:  la API con toda la máquina del runner.
 # Resultados: anotaciones públicas del job y artefacto «carga-<perfil>».
 name: Carga
+# Solo manual (Actions → Carga → Run workflow): nunca corre sola.
 on:
   workflow_dispatch:
-  push:
-    paths: ['pruebas/carga/progresiva.mjs', '.github/workflows/carga.yml']
 jobs:
   carga:
     runs-on: ubuntu-latest

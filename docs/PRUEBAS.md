@@ -551,7 +551,7 @@ Conclusiones:
 - Escala real del proyecto: una torre = 1 AquaBrain. 600 equipos es muy superior a lo previsto.
 
 ### OWASP ZAP (2026-12-13)
-Flujo `.github/workflows/zap.yml` (también cada lunes). Resumen en anotaciones públicas; informes HTML/JSON en los artefactos `zap-web-publicada` y `zap-api-activo`.
+Flujo `.github/workflows/zap.yml` (solo manual). Resumen en anotaciones públicas; informes HTML/JSON en los artefactos `zap-web-publicada` y `zap-api-activo`.
 | Escaneo | Alto | Medio | Bajo | Informativo |
 |---|---|---|---|---|
 | Web publicada https://aquaplants.vercel.app — **pasivo** (baseline; no ataca ni crea datos) | 0 | 3 | 3 | 5 |

@@ -5,12 +5,9 @@
 #                  (inyección SQL, XSS, path traversal, etc.), sin tocar producción.
 # Resultados: anotaciones públicas del job y artefactos con el informe HTML/JSON.
 name: OWASP ZAP
+# Solo manual (Actions → OWASP ZAP → Run workflow): nunca corre solo.
 on:
   workflow_dispatch:
-  push:
-    paths: ['.github/workflows/zap.yml', 'scripts/resumen-zap.cjs']
-  schedule:
-    - cron: '0 12 * * 1'   # lunes 09:00 de Chile
 permissions:
   contents: read
 jobs:

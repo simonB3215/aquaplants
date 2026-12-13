@@ -62,4 +62,9 @@ jobs:
           "
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: carga-${{ matrix.perfil }}, path: "docs/evidencias/carga-progresiva-*.json\napi.log", retention-days: 90 }
+        with:
+          name: carga-${{ matrix.perfil }}
+          path: |
+            docs/evidencias/carga-progresiva-*.json
+            api.log
+          retention-days: 90

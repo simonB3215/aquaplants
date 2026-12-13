@@ -1,4 +1,4 @@
-# Retroalimentación ES3: carga progresiva y prolongada (6 etapas × 5 min) para encontrar el límite
+# Retroalimentación ES3: carga progresiva y prolongada (9 etapas × 5 min) para encontrar el límite
 # de capacidad. Base de pruebas local en el runner (sin tocar producción). Dos perfiles:
 #   render-free: la API limitada a 0,1 CPU y 512 MB (los recursos del plan gratuito de Render);
 #   sin-limite:  la API con toda la máquina del runner.
@@ -11,7 +11,7 @@ on:
 jobs:
   carga:
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 100
     strategy:
       fail-fast: false
       matrix:
@@ -48,7 +48,7 @@ jobs:
           for i in $(seq 1 120); do curl -sf http://localhost:3000/api/v1/health && break; sleep 2; done
           curl -sf http://localhost:3000/api/v1/health || { docker logs api | tail -40; echo "::error title=API no inició::$(docker logs api 2>&1 | tail -5 | tr '\n' ' ')"; exit 1; }
           echo "API_PID=$(docker inspect -f '{{.State.Pid}}' api)" >> "$GITHUB_ENV"
-      - name: Carga progresiva (10 → 400 dispositivos, 5 min por etapa)
+      - name: Carga progresiva (10 → 1200 dispositivos, 5 min por etapa)
         env:
           DB_URL: postgres://postgres:postgres@localhost:5432/aquaplants
           PERFIL: ${{ matrix.perfil }}

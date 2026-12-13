@@ -14,7 +14,7 @@ import { createRequire } from 'node:module';
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const pg = createRequire(path.join(raiz, 'packages/backend/package.json'))('pg');
 const API = process.env.API_URL ?? 'http://localhost:3000/api/v1';
-const ETAPAS = (process.env.ETAPAS ?? '10,25,50,100,200,400').split(',').map(Number);
+const ETAPAS = (process.env.ETAPAS ?? '10,25,50,100,200,400,600,800,1200').split(',').map(Number);
 const ETAPA_S = Number(process.env.ETAPA_S ?? 300);
 const PERFIL = process.env.PERFIL ?? 'sin límite';
 const PID = process.env.API_PID ? Number(process.env.API_PID) : null;

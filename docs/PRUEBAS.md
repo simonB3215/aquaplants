@@ -502,3 +502,31 @@ Pedido del usuario: filtrar por mes y por fechas. Selector «Mes» (últimos 12 
 | backend integración (nueva `configuracion.test.ts`: 403 a Supervisor, 422 fuera de rango, auditoría anterior/nuevo, bloqueo al 3.er intento por 2 min, CHECK en la base) | **✔** en el CI (commit 71fb28e; CI completo verde en 60578eb) |
 | Migración 014 en Supabase (tras reactivar el proyecto, que estaba pausado) | **✔** aplicada; `configuracion` = 5 intentos / 15 min |
 | Producción: `/health` ok (PostgreSQL y almacén de payloads); `/configuracion/seguridad` responde 401 sin sesión; Vercel con la pantalla Seguridad | **Publicado** |
+
+## Sesión 10 — Retroalimentación ES3, fase 2: pruebas de seguridad, rendimiento y cobertura (2026-12-13)
+
+Ejecutado en GitHub Actions (ejecución #82, rama `fase2-pruebas`, commit ec6e891; PostgreSQL 16 + TimescaleDB y MongoDB 7 reales). Captura: `docs/evidencias/capturas/ci-fase2-resultados.jpg`. Los resultados quedan como anotaciones públicas del job y en el artefacto «evidencias-pruebas» (JSON).
+| Verificación | Resultado |
+|---|---|
+| Suite backend completa (Jest, 17 archivos) | **337/337 ✔** |
+| Frontend (Vitest) | **95/95 ✔** |
+| **Matriz de privilegios** (`matrizPermisos.test.ts`): 19 funcionalidades × 5 perfiles × leer/escribir contra la API; 403 exactamente donde `permisos.ts` (Tabla 48) lo niega. `telemetria.enviar`: todo JWT humano → 401; `administradores.gestionar`: solo el Administrador principal crea Administradores. Las otras 2 (`sesion.iniciar`, `alertas.resolver_critica`) se cubren en `api.test.ts` | **110/110 celdas ✔** (+13 pruebas adicionales) |
+| Tokens manipulados: firma con otra clave, `alg: none`, rol cambiado a mano (Encargado → Administrador), vencido, sin token | **401 ✔** en todos |
+| Sesiones (ya existentes, `sesion.test.ts` y `api.test.ts`): cookie httpOnly/SameSite=Strict, vencimiento, cierre de sesión revoca JWT (jti) y cookie, cambio de contraseña y desactivación invalidan las demás sesiones | **✔** |
+| Recuperación de contraseña (ya existentes): enlace vence, un solo uso, un enlace nuevo invalida el anterior, revoca las sesiones abiertas, solo se guarda el SHA-256 del token | **✔** |
+| Auditoría inmutable (ya existentes): API 405, trigger en la BD y `app_rw` sin UPDATE/DELETE | **✔** |
+| Retención y anonimización (ya existentes): `RETENCION_MEDICIONES_DIAS` sin TimescaleDB, políticas TimescaleDB, anonimización tras 1 año | **✔** |
+| **EXPLAIN ANALYZE** (`rendimientoIndices.test.ts`): 30 días × 1 lectura/min × 8 sensores = 345.600 filas; mediana de 5 ejecuciones | **✔** ver tabla |
+| **Cobertura backend** (Jest v8) | líneas **90,2 %** · ramas **82,4 %** · funciones **94,7 %** |
+| **Cobertura frontend** (Vitest v8) | líneas **44,9 %** · ramas **81,9 %** · funciones **59,9 %** |
+
+EXPLAIN ANALYZE — consultas de `HistoricoService` (tabla sin índices vs. índices de la migración 001):
+| Consulta | Sin índices | Con índices | Mejora |
+|---|---|---|---|
+| Histórico crudo de 1 sensor, últimas 24 h | 14,70 ms | 0,56 ms | 26,2× |
+| Histórico agregado por hora de 1 sensor, 30 días | 24,07 ms | 9,57 ms | 2,5× |
+| Comparar 4 sensores por hora, 7 días | 21,31 ms | 8,33 ms | 2,6× |
+| Detección de huecos de 1 sensor, 30 días | 37,66 ms | 16,87 ms | 2,2× |
+| Última lectura de cada sensor (estado actual) | 136,77 ms | 0,11 ms | 1243× |
+
+Pendiente de la fase 2: pruebas de carga progresivas y prolongadas, OWASP ZAP, y las pruebas manuales (PWA en celulares reales, lector de pantalla NVDA, encuesta SUS).

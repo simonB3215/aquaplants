@@ -2,6 +2,9 @@
 
 _Última actualización: 2026-12-13 (sesión 10, PC Windows del usuario). Abrir este archivo al comenzar cada sesión._
 
+## Sesión 10 — Retroalimentación ES3, fase 2 (2026-12-13)
+Pruebas nuevas en el CI: **matriz de privilegios completa** (19 funcionalidades × 5 perfiles, 110/110), tokens manipulados (401), **EXPLAIN ANALYZE** con 30 días de mediciones (2,2× a 1243× más rápido con índices) y **cobertura** (backend 90,2 % líneas, frontend 44,9 %). El CI ahora corre `npm run test:cobertura`, deja anotaciones públicas con los resultados y el artefacto «evidencias-pruebas». Backend 337/337 ✔. Pendiente: carga progresiva/prolongada, OWASP ZAP y pruebas manuales (PWA real, NVDA, SUS). Detalle en `docs/PRUEBAS.md`.
+
 ## Sesión 10 — Retroalimentación ES3, fase 1 (2026-12-13, D-41)
 El Administrador cambia en **Gestión → Seguridad** (menú lateral; no está en el CRUD) los intentos fallidos (3–10) y los minutos de bloqueo (1–1440) del inicio de sesión, sin tocar el código; cada cambio queda en Auditoría. Migración **014** (`configuracion`) aplicada en Supabase el 2026-12-13 y **publicado** (CI verde). Ojo: Supabase gratis **pausa el proyecto** tras días sin uso (estaba pausado; el usuario lo reactivó). `react-router-dom` actualizado a 7.18.7 (se resuelven sus avisos de `npm audit`). `mongodb` 6.10 → 7.10.0 (aviso crítico nuevo que hacía fallar el paso `npm audit` del CI). Plan completo de la retroalimentación: fases 2 a 5 (pruebas, operación, evidencias, informe). Pruebas en `docs/PRUEBAS.md` (sesión 10).
 

@@ -570,3 +570,21 @@ Alertas de la web y tratamiento (`vercel.json`, commit 223d573):
 Verificación de los encabezados nuevos: compilación de producción servida localmente con los mismos encabezados de `vercel.json` y la API simulada → la pantalla Seguridad carga con estilos, el service worker (PWA) queda activo y no hay recursos bloqueados (el aviso «script-src was not explicitly set» ya aparece igual en producción). **✔** Falta repetir ZAP contra la web publicada después de unir los cambios a main.
 
 Pendiente de la fase 2: pruebas manuales (PWA en celulares reales, lector de pantalla NVDA, encuesta SUS).
+
+## Sesión 10 — Retroalimentación ES3, fase 4: evidencias en producción (2026-12-13)
+Ambiente: web https://aquaplants.vercel.app + API Render + PostgreSQL Supabase, con los datos de muestra ya cargados. Sesión iniciada por el usuario en cada cuenta; capturas a 1280×800 en `docs/evidencias/capturas/produccion/`.
+
+| Evidencia | Resultado | Archivo(s) |
+|---|---|---|
+| Vistas del Administrador principal (Inicio, Usuarios, Clientes, Infraestructura, Seguridad, Auditoría, Informe) | Correcto | `admin-principal-*.jpg` |
+| CRUD de cliente en producción: crear → listar → renombrar → dar de baja (lógica) | Aprobado: cada paso con aviso «Cliente creado/actualizado» y estado «De baja» | `crud-0…crud-6*.jpg` |
+| Auditoría registra `crear_cliente`, `editar_cliente` (con valor anterior y nuevo) y `baja_cliente` del cliente #7 | Aprobado | `crud-5-auditoria-crear-editar.jpg`, `crud-7-auditoria-completa.jpg` |
+| Mismo registro visto directo en Supabase (tabla `cliente`, id 7, estado `baja`) y filas 205–207 de `log_auditoria` | Aprobado | `supabase-tabla-cliente.jpg`, `supabase-tabla-log-auditoria.jpg` |
+| Perfil Técnico: menú reducido (sin Usuarios, Clientes, Especies, Auditoría, Seguridad, CRUD); entrar a /usuarios muestra «Sin acceso» | Aprobado | `tecnico-*.jpg` |
+| Informe de gestión 14-11-2026 a 13-12-2026 desde la nube: PDF (3 páginas) y CSV | Generado | `docs/evidencias/reportes/informe-gestion-produccion-*` |
+
+Notas:
+- La confirmación «¿Dar de baja…?» se respondió por código porque el navegador usado para capturar no muestra ventanas de confirmación; la petición fue la misma de la interfaz y la validó la API.
+- El PDF se imprimió desde una copia de la página del informe con la hoja de estilos publicada (el gráfico va como imagen del mismo canvas).
+- Observación: el editor de Supabase marca las tablas como «UNRESTRICTED» (RLS desactivado). La aplicación no usa la API de datos de Supabase (se conecta por PostgreSQL desde la API), pero conviene desactivar esa API de datos o activar RLS (recomendación de seguridad).
+- Los perfiles Administrador, Supervisor y Encargado no se capturaron por decisión del usuario; sus permisos están cubiertos por la matriz 110/110 de la fase 2.

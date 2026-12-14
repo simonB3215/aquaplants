@@ -1,0 +1,62 @@
+﻿Informe de gestión AquaPlants
+Periodo;2026-11-14;2026-12-13
+Cliente;Todos
+Generado;13-dic, 08:39:16 p. m.
+
+Indicador;Valor
+Torres activas;3
+Dispositivos;4
+Dispositivos sin señal;0
+Sensores activos;22
+Lecturas recibidas;110675
+Alertas;2
+Alertas críticas;2
+Alertas resueltas (%);0
+Tiempo medio de resolución (h);
+Incidencias;4
+Incidencias cerradas (%);25
+Tiempo medio de cierre (h);44.1
+Cultivos en curso;5
+Cultivos iniciados;2
+Cultivos finalizados;0
+
+Torre;Cliente;Estado;Cultivo;Lecturas;Alertas;Críticas;Incidencias;Última comunicación
+Torre A · Lechuga;Agrícola Los Aromos;activo;Lechuga;40305;1;1;2;13-dic, 08:39:09 p. m.
+Torre B · Albahaca;Agrícola Los Aromos;activo;Albahaca;35192;1;1;1;13-dic, 08:39:09 p. m.
+Torre C · Frutilla;Huerta Norte;activo;Frutilla;35178;0;0;1;13-dic, 08:39:09 p. m.
+Torre 1;Jesus;baja;Espinaca;0;0;0;0;—
+Torre 2;Jesus;baja;;0;0;0;0;—
+Torre 3;Jesus;baja;;0;0;0;0;—
+simom;simon;baja;tomate;0;0;0;0;—
+
+Día;Alertas;Incidencias
+2026-11-14;0;0
+2026-11-15;0;0
+2026-11-16;0;0
+2026-11-17;0;0
+2026-11-18;0;0
+2026-11-19;0;0
+2026-11-20;0;0
+2026-11-21;0;0
+2026-11-22;0;3
+2026-11-23;0;0
+2026-11-24;2;1
+2026-11-25;0;0
+2026-11-26;0;0
+2026-11-27;0;0
+2026-11-28;0;0
+2026-11-29;0;0
+2026-11-30;0;0
+2026-12-01;0;0
+2026-12-02;0;0
+2026-12-03;0;0
+2026-12-04;0;0
+2026-12-05;0;0
+2026-12-06;0;0
+2026-12-07;0;0
+2026-12-08;0;0
+2026-12-09;0;0
+2026-12-10;0;0
+2026-12-11;0;0
+2026-12-12;0;0
+2026-12-13;0;0

@@ -2,6 +2,9 @@
 
 _Última actualización: 2026-12-13 (sesión 10, PC Windows del usuario). Abrir este archivo al comenzar cada sesión._
 
+## Sesión 10 — Retroalimentación ES3, fase 4: evidencias en producción (2026-12-13)
+Capturas en la nube (Administrador principal, Técnico, CRUD completo de un cliente de muestra con su Auditoría, tablas `cliente` y `log_auditoria` en Supabase) e informe de gestión en PDF y CSV; detalle en PRUEBAS. En producción queda el cliente #7 «Cliente Demostración ES3 (editado)» dado de baja (baja lógica). Pendiente: decidir si se desactiva la API de datos de Supabase o se activa RLS (las tablas aparecen como UNRESTRICTED).
+
 ## Sesión 10 — Retroalimentación ES3, fase 5: textos del informe (2026-12-13)
 Nuevo Word `D:\aquaplants\AquaPlants_ES3_Complementos_Retroalimentacion.docx` (fuera del repositorio; no se tocó el informe final): ER de las entidades de apoyo (figura) y su diccionario de datos, comparación MongoDB vs PostgreSQL, seguridad (D-41, sesiones JWT, matriz 110/110, ZAP), protocolo completo CP-01…CP-29 y CC-01…CC-12 con responsable/fecha/tiempo/evidencia, CP-13 reclasificada «aprobada con observaciones», cobertura, EXPLAIN, carga progresiva, Tabla 18 actualizada, 11 recomendaciones con responsable/plazo/indicador, RPO/RTO, monitoreo, ambientes, matriz de trazabilidad con implementación y anexo de las 42 decisiones. Sin mencionar herramientas de IA ni archivos .md. Pendiente del equipo: insertar en el informe, renumerar tablas/figuras, formato APA, Kanban, commits de Jesús; fase 4 (capturas de producción por rol, PDF/CSV desde la nube) requiere que el usuario inicie sesión.
 
